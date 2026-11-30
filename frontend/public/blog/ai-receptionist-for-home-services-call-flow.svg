@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">From ringing phone to booked job</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">What the AI does on a home-services call, in about a minute</text>
+
+  <rect x="60" y="136" width="8" height="56" fill="#34d399"/>
+  <text x="92" y="160" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">1. The AI answers on the first ring, with your business name</text>
+  <text x="92" y="186" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Any hour, any day, even while you are on another job</text>
+
+  <rect x="60" y="212" width="8" height="56" fill="#38bdf8"/>
+  <text x="92" y="236" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">2. It asks the questions you wrote for this trade</text>
+  <text x="92" y="262" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Where is the leak, is there sparking, what pest and where</text>
+
+  <rect x="60" y="288" width="8" height="56" fill="#38bdf8"/>
+  <text x="92" y="312" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">3. It sorts the call: book it, or escalate it</text>
+  <text x="92" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Routine jobs go into your real calendar, emergencies go to the on-call tech</text>
+
+  <rect x="60" y="364" width="8" height="56" fill="#fbbf24"/>
+  <text x="92" y="388" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">4. It never guesses at a price or a safety question</text>
+  <text x="92" y="414" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Custom prices and safety calls go to a human, with the story attached</text>
+
+  <rect x="60" y="440" width="8" height="56" fill="#fbbf24"/>
+  <text x="92" y="464" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">5. The caller hangs up with a date and a time</text>
+  <text x="92" y="490" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">No hold music, no voicemail, no repeating themselves</text>
+
+  <rect x="60" y="516" width="8" height="56" fill="#34d399"/>
+  <text x="92" y="540" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">6. You get a written summary of every call</text>
+  <text x="92" y="566" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Name, address, problem, and booking, so you show up prepared</text>
+
+  <text x="60" y="610" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">The customer is already on the line. All you have to do is pick up.</text>
+</svg>
