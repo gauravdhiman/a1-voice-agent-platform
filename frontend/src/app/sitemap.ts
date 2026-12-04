@@ -162,6 +162,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      path: "/blog/get-chatgpt-to-recommend-your-local-business",
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...aiToolsPages,
   ];
   return pages.map((page) => ({

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">What an AI can verify about your business</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">Five public signals behind a local recommendation</text>
+
+  <rect x="60" y="136" width="8" height="56" fill="#34d399"/>
+  <text x="92" y="160" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">1. Profiles that agree with each other</text>
+  <text x="92" y="186" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Same name, address, phone, hours, and services on Google, Bing, and Yelp</text>
+
+  <rect x="60" y="212" width="8" height="56" fill="#38bdf8"/>
+  <text x="92" y="236" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">2. A page for each service you sell</text>
+  <text x="92" y="262" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Plain language, your service area, and answers to real customer questions</text>
+
+  <rect x="60" y="288" width="8" height="56" fill="#38bdf8"/>
+  <text x="92" y="312" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">3. Reviews that name the service and city</text>
+  <text x="92" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Specific, honest reviews are evidence an AI can quote back to a customer</text>
+
+  <rect x="60" y="364" width="8" height="56" fill="#fbbf24"/>
+  <text x="92" y="388" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">4. Real video of real work</text>
+  <text x="92" y="414" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Short YouTube videos that show your face, your work, and your town</text>
+
+  <rect x="60" y="440" width="8" height="56" fill="#fbbf24"/>
+  <text x="92" y="464" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#f1f5f9">5. A phone that actually gets answered</text>
+  <text x="92" y="490" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">A recommendation only pays off if the call turns into a booked job</text>
+
+  <text x="60" y="562" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#64748b">No trick guarantees a mention. Consistency is what makes you easy to recommend.</text>
+</svg>
