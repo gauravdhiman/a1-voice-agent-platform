@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">The review ask that actually helps</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">Three details turn a kind rating into evidence an AI can use</text>
+
+  <rect x="60" y="140" width="8" height="72" fill="#34d399"/>
+  <text x="92" y="168" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">1. Name the service</text>
+  <text x="92" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Not just great service. The water heater, the implant, the AC repair.</text>
+
+  <rect x="60" y="240" width="8" height="72" fill="#38bdf8"/>
+  <text x="92" y="268" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">2. Name the city or neighborhood</text>
+  <text x="92" y="296" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">That is how a neighbor, and an AI answer, knows you work where they live.</text>
+
+  <rect x="60" y="340" width="8" height="72" fill="#fbbf24"/>
+  <text x="92" y="368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">3. Say what made you different</text>
+  <text x="92" y="396" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Same day, honest price, calm with nervous patients, answered on a Sunday.</text>
+
+  <rect x="60" y="452" width="1080" height="88" fill="#1e293b"/>
+  <text x="92" y="490" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Ask on Google. Do not solicit Yelp reviews.</text>
+  <text x="92" y="520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Google allows a polite ask with no incentives. Yelp tells businesses not to ask.</text>
+</svg>
