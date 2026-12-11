@@ -39,6 +39,7 @@ describe("sitemap", () => {
       `${SITE_URL}/blog/ai-receptionist-for-home-services`,
       `${SITE_URL}/blog/get-chatgpt-to-recommend-your-local-business`,
       `${SITE_URL}/blog/google-vs-yelp-reviews-ai-recommendations`,
+      `${SITE_URL}/blog/audit-your-citation-vendor-before-you-pay`,
       `${SITE_URL}/ai-tools`,
       `${SITE_URL}/ai-tools/savings-calculator`,
       ...TOOL_CATEGORIES.map(

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">The 10-minute citation audit</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">Four checks before you pay for another month of listings</text>
+
+  <rect x="60" y="140" width="8" height="72" fill="#34d399"/>
+  <text x="92" y="168" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">1. Is it live?</text>
+  <text x="92" y="196" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Open the public listing yourself. A dashboard screenshot is not proof.</text>
+
+  <rect x="60" y="240" width="8" height="72" fill="#38bdf8"/>
+  <text x="92" y="268" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">2. Does it match, character for character?</text>
+  <text x="92" y="296" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Name, address, phone, hours, website. One wrong digit sends calls elsewhere.</text>
+
+  <rect x="60" y="340" width="8" height="72" fill="#fbbf24"/>
+  <text x="92" y="368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="23" font-weight="700" fill="#f1f5f9">3. Is there a duplicate?</text>
+  <text x="92" y="396" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Two listings split your reviews and confuse customers and AI answers.</text>
+
+  <rect x="60" y="452" width="1080" height="88" fill="#1e293b"/>
+  <text x="92" y="490" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">4. Who owns the logins if you cancel?</text>
+  <text x="92" y="520" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">If the vendor owns your profiles, you are renting your own name.</text>
+</svg>
