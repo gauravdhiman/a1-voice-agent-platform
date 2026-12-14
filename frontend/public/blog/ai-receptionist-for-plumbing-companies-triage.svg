@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">Emergency call triage for plumbers</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">Three buckets, three different promises, applied the same at 2pm and 2am</text>
+
+  <rect x="60" y="140" width="8" height="104" fill="#f87171"/>
+  <text x="92" y="172" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">1. Active damage or hazard</text>
+  <text x="92" y="204" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">Burst pipe, major leak, sewage backup. Confirm the shut-off, alert the on-call tech now.</text>
+  <text x="92" y="232" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">No calendar slot, no voicemail, no waiting until morning.</text>
+
+  <rect x="60" y="276" width="8" height="104" fill="#fbbf24"/>
+  <text x="92" y="308" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">2. Urgent but stable</text>
+  <text x="92" y="340" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">No hot water, one-bathroom toilet down, contained slow leak.</text>
+  <text x="92" y="368" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">Book the first real opening and give the customer a time window.</text>
+
+  <rect x="60" y="412" width="8" height="104" fill="#38bdf8"/>
+  <text x="92" y="444" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">3. Routine</text>
+  <text x="92" y="476" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">Remodel quotes, fixture installs, next-week estimates.</text>
+  <text x="92" y="504" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">Capture the details, book the estimate or promise a morning callback.</text>
+
+  <rect x="60" y="544" width="1080" height="52" fill="#1e293b"/>
+  <text x="92" y="578" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#e2e8f0">Every call ends with a written summary: who, where, how urgent, what was promised.</text>
+</svg>

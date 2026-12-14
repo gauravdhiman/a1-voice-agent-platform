@@ -1,0 +1,111 @@
+import { BlogCTA } from "@/components/blog/blog-cta";
+import { BlogTable } from "@/components/blog/blog-table";
+import { BlogFaq } from "@/components/blog/blog-faq";
+
+export const metadata = {
+  title: "AI Receptionist for Plumbers: Emergency Calls",
+  description:
+    "Plumbing emergencies do not wait for office hours. How an AI receptionist answers after-hours calls, triages urgency, and books the job.",
+  date: "2026-12-14",
+  slug: "ai-receptionist-for-plumbing-companies",
+  image: "/blog/ai-receptionist-for-plumbing-companies-photo.jpg",
+};
+
+It is 11:40 on a Sunday night and a homeowner is standing in an inch of water watching it spread across the kitchen floor. They are not going to leave a voicemail and hope. They are going to call the next plumber on the list, and the next, until a human voice, or something that sounds like one, picks up and says help is coming. Whoever answers first usually gets the job, and emergency jobs are the ones with the least price shopping attached.
+
+That is the whole case for an AI receptionist in plumbing, in one scene. Your best calls arrive when you are least able to answer them: nights, weekends, and the middle of another job with your hands inside a wall. I build 24x7 AI, so I am obviously biased, but the logic does not depend on my product. It depends on how plumbing customers actually behave when water is moving. This post walks through what an AI receptionist should do for a plumbing company, where it genuinely helps, and where you should still insist on a human.
+
+<figure>
+  <img src="/blog/ai-receptionist-for-plumbing-companies-photo.jpg" alt="A plumber in safety glasses and a high-visibility vest holding a large pipe wrench on a job site" />
+  <figcaption>Your hands are on the wrench. The phone still has to be answered. Photo by <a href="https://www.pexels.com/photo/8486927/">Kindel Media</a> on Pexels (Pexels License).</figcaption>
+</figure>
+
+## Why plumbing calls are different from most small business calls
+
+Plenty of businesses can return a missed call in the morning and lose nothing. Plumbing is not one of them, for three reasons.
+
+First, urgency is real and it is physical. A burst pipe, a sewage backup, a water heater dumping its tank into the garage: every minute of delay is more damage, so the customer is motivated in a way a person shopping for a haircut is not. They call down the list fast. Second, the ticket is big. Emergency work, after-hours premiums, water heater replacements, and the follow-on repair that comes after the emergency visit all add up to some of the most valuable jobs a small plumbing company books. Losing one at 11pm hurts more than losing three routine calls at noon. Third, your day is spent in places phones do not work well. Under sinks, in crawl spaces, on roofs, driving between jobs. Even a disciplined owner-operator with the phone in a pocket will miss calls while both hands are busy keeping a customer's house dry.
+
+Put those together and the missed call problem in plumbing is not a minor leak in the funnel. It is often the funnel. If you want the math on what one missed call can cost, I worked through it in [how much does one missed call actually cost](/blog/how-much-does-one-missed-call-cost), and plumbing emergencies sit at the expensive end of that range.
+
+## What an AI receptionist actually does on a plumbing call
+
+Forget the science fiction version. A good AI receptionist for a plumbing company does a short list of unglamorous things reliably, every time, including at 3am.
+
+It answers on the first ring or two, in a natural voice, with your company name. It asks what is happening and listens for the details that decide what happens next: Is water actively flowing? Can the customer shut off the main? Is it sewage or clean water? Is anyone without heat or hot water? It collects the name, address, and callback number, and it confirms them back so your tech is not driving to the wrong street. Then, depending on how you set it up, it either books the visit into your calendar, flags it as an emergency and alerts your on-call tech immediately, or takes a detailed message for the morning if it is a routine quote request.
+
+After the call, you get a summary: who called, what the problem is, how urgent it sounded, and what was promised. That summary is quietly one of the most valuable parts. Instead of a voicemail that says "call me back, it is about my sink," your morning starts with a triaged list you can dispatch from.
+
+You can see the general flow on our [how it works](/how-it-works) page, and the plumbing-specific version on the [plumbing service requests](/plumbing-service-requests) page. The point here is the shape of the thing: answer, triage, book or escalate, summarize. Nothing magic, just nobody dropping the call.
+
+<figure>
+  <img src="/blog/ai-receptionist-for-plumbing-companies-triage.svg" alt="Diagram of emergency call triage for a plumbing company: water actively flowing or sewage backup means alert the on-call tech now, no hot water or a slow leak means book the first slot, and a quote request means take details for the morning" />
+  <figcaption>Three buckets, three different promises. The triage rules are yours to set. Chart drawn for this post.</figcaption>
+</figure>
+
+## Triage is the whole game
+
+The difference between a useful AI receptionist and an expensive answering machine is triage: sorting calls by urgency and treating each bucket differently. For plumbing, I suggest owners think in three buckets.
+
+Bucket one is active damage or a health hazard: burst pipe, major leak, sewage backup, gas smell near a water heater. These calls should never wait for a calendar slot. The AI should gather the address and the shut-off status, tell the customer clearly what to do in the next few minutes (usually, shut off the main water valve if they can do it safely), and alert your on-call person right away with the full summary. If you do not offer true 24/7 emergency service, the AI should say so honestly and still capture the details, because a customer told the truth at midnight remembers you kindly in the morning, and one sent to voicemail does not remember you at all.
+
+Bucket two is urgent but stable: no hot water, a toilet that will not flush in a one-bathroom house, a slow leak that is contained in a bucket. These get booked into the first available slot, with the customer told a real time window. Bucket three is routine: remodel quotes, fixture installs, "can someone look at this sometime next week." These get details captured and a callback or a booked estimate visit during business hours.
+
+The exact lines between buckets are your business decision, and you should be the one drawing them. What matters is that the system applies your rules consistently at 2pm and 2am, when a tired human answering service rep reading a generic script might not.
+
+## The honest comparison: voicemail, answering service, AI
+
+Owners usually have three options for after-hours calls, and each has a real trade-off. Here is how I see them, including the option that is not mine.
+
+<BlogTable
+  headers={["Option", "What the customer gets", "What you get", "Where it breaks"]}
+  rows={[
+    ["Voicemail", "A beep, after hours or mid-job", "A message to sort through later", "Emergency callers rarely leave one, they call the next plumber"],
+    ["Traditional answering service", "A human reading a script, taking a message", "A message relayed to you, sometimes fast, sometimes not", "Per-minute pricing, generic scripts, no booking into your calendar, quality varies by rep"],
+    ["AI receptionist", "An immediate answer that asks about the problem and books or escalates", "A triaged summary, a booked job, or an instant emergency alert", "Needs good setup: your services, service area, and triage rules have to be taught up front"],
+    ["You, personally, always", "The owner, when you can reach the phone", "Full control and zero monthly cost", "You sleep, you drive, you work with both hands. The calls do not care"],
+  ]}
+/>
+
+The answering service comparison deserves a fair word, because a good human service is genuinely good. The problems are cost at volume and depth: most services take a message rather than book the job, and the person answering handles forty other companies that night, so plumbing-specific triage questions are unlikely. If you want the fuller breakdown, I wrote one in [AI receptionist vs answering service](/blog/ai-receptionist-vs-answering-service).
+
+## What to set up before you turn it on
+
+An AI receptionist is only as good as the instructions behind it, and plumbing has specifics worth getting right on day one.
+
+Define your service area precisely, down to the towns you will and will not drive to at midnight, because booking a 3am emergency forty minutes outside your area helps nobody. Define which jobs you take and which you do not: drain cleaning, water heaters, gas lines, new construction. Customers ask for all of it, and a confident "we do not do that, but here is who does" beats a vague booking you have to cancel. Set your emergency rules and your on-call rotation, including what counts as wake-me-up urgent. Decide what the AI may promise: arrival windows, diagnostic fees, after-hours rates. If you charge an after-hours call-out fee, the AI should state it plainly before booking, because a surprise fee at the door turns a saved job into a bad review. And give it your real calendar, so booked means booked.
+
+This setup is the part owners worry will take weeks. In practice it is a focused conversation about how your company already runs, written down once. Most of the rules above already exist in your head. The AI just needs them on paper.
+
+## Where a human still wins
+
+I will be straight about the limits, because overselling this helps nobody. If a caller is panicked, elderly, hard of hearing, or dealing with something genuinely strange, a skilled human dispatcher is better than any AI, mine included. If a job needs real diagnostic judgment over the phone, that is your tech's expertise, not a receptionist's, human or AI. And if your company runs on long personal relationships, where customers call expecting to hear your voice specifically, you may want the AI as overflow and after-hours cover only, with your team answering first during the day. That hybrid setup is common and sensible: humans first when they are available, AI catching everything that would otherwise ring out.
+
+The goal is not to remove humans from your business. It is to make sure no emergency caller ever hears ringing, then a beep, then silence, while you were asleep or under a house doing the work that pays for everything.
+
+## What it costs, in plumbing terms
+
+Pricing for AI receptionists generally runs from a few tens of dollars a month to a few hundred, depending on call volume. Our [plans](/#pricing) start at $79 a month, and I will let you do your own math against your average emergency ticket. For most plumbing companies, one saved after-hours job covers months of the service. That is not a sales line, it is just the arithmetic of high-ticket emergency work, and it is why plumbing and [HVAC](/hvac-service-call-answering) were the trades I built for first: the missed call is expensive, and it happens exactly when nobody can answer.
+
+If you are comparing options, ask every vendor the plumbing questions: How does it triage a burst pipe versus a quote request? Can it alert my on-call tech immediately, with the address and shut-off status? Will it state my after-hours fee before booking? Does it book into my actual calendar? The answers separate a receptionist from a message taker pretty quickly.
+
+## Frequently asked questions
+
+<BlogFaq
+  items={[
+    { q: "Can an AI receptionist handle a real plumbing emergency call?", a: "It can answer instantly, ask whether water is actively flowing and whether the main shut-off is closed, collect the address and callback number, and alert your on-call tech right away with a full summary. It does not replace the tech, it makes sure the call reaches one fast instead of going to voicemail." },
+    { q: "What happens if a caller asks something the AI does not know?", a: "A well set up system says so honestly, takes the details, and passes the question to you with the call summary rather than guessing. You define the services, service area, and rules up front, and anything outside them gets escalated to a human." },
+    { q: "Will it book jobs into my calendar?", a: "Yes, that is the point. Routine and urgent-but-stable jobs can be booked into real openings, emergencies get escalated to your on-call person immediately, and quote requests get captured for a callback. You get a written summary of every call either way." },
+    { q: "Can it tell customers about my after-hours fee?", a: "Yes, and it should. If you charge an after-hours call-out or diagnostic fee, the AI states it plainly before booking, so there are no surprises at the door. The same goes for arrival windows and which towns you serve." },
+    { q: "Do customers hang up when they realize it is AI?", a: "Some callers prefer a human, which is why many companies use AI as after-hours and overflow cover with staff answering first during the day. In an emergency, though, most people care far more that someone answered and help is coming than about who or what picked up." },
+    { q: "How long does setup take for a plumbing company?", a: "The work is writing down how you already run: services, service area, emergency rules, on-call rotation, fees, and calendar. With those ready, setup is measured in days, not weeks. The triage rules are the part worth spending an extra hour on." },
+  ]}
+/>
+
+## The bottom line
+
+Plumbing emergencies do not schedule themselves around your office hours, and the customer standing in water at midnight is calling down a list until somebody answers. An AI receptionist makes sure that somebody is you: answering instantly, triaging by your rules, booking what can wait until morning, and waking the right person for what cannot.
+
+Set it up with your real service area, your real fees, and your real emergency rules, keep humans in the loop where judgment matters, and the phone stops being the part of the business that leaks. The pipes are quite enough of that already.
+
+<BlogCTA />
