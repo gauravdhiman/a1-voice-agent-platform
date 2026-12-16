@@ -174,7 +174,7 @@ export function HomePage() {
                 <span className={styles.playCircle}>
                   <Play size={10} fill="currentColor" />
                 </span>
-                <span>WATCH THE 80-SECOND FILM</span>
+                <span>WATCH THE 67-SECOND FILM</span>
                 <ArrowUpRight size={12} />
               </a>
             </span>
@@ -190,13 +190,13 @@ export function HomePage() {
           <div className={styles.launchFilmInner}>
             <Reveal>
               <div className={styles.launchFilmIntro}>
-                <p className={styles.eyebrow}>THE 24x7 AI FILM · 01:20</p>
+                <p className={styles.eyebrow}>THE 24x7 AI FILM · 01:07</p>
                 <h2 id="launch-film-heading">
-                  Always <span>open.</span>
+                  Every call, <span>answered.</span>
                 </h2>
                 <p className={styles.launchFilmCopy}>
-                  From the first ring to the next booked customer, see how your
-                  AI front desk keeps business moving around the clock.
+                  Watch a missed call become a booked job — answered on your
+                  line and website, shaped by your rules, and live in 48 hours.
                 </p>
               </div>
             </Reveal>
@@ -209,9 +209,17 @@ export function HomePage() {
                   preload="none"
                   crossOrigin="anonymous"
                   poster={getLaunchFilmAssetUrl("poster", launchFilmMediaBaseUrl)}
-                  aria-label="24x7 AI product launch film: Always open"
+                  aria-label="24x7 AI product launch film: Every call, answered"
                   aria-describedby="launch-film-caption"
                 >
+                  <source
+                    src={getLaunchFilmAssetUrl(
+                      "video720p",
+                      launchFilmMediaBaseUrl,
+                    )}
+                    type="video/mp4"
+                    media="(max-width: 900px)"
+                  />
                   <source
                     src={getLaunchFilmAssetUrl("video", launchFilmMediaBaseUrl)}
                     type="video/mp4"
@@ -224,7 +232,6 @@ export function HomePage() {
                     )}
                     srcLang="en"
                     label="English"
-                    default
                   />
                   Your browser does not support video playback.
                 </video>
@@ -232,7 +239,7 @@ export function HomePage() {
                   className={styles.launchFilmCaption}
                   id="launch-film-caption"
                 >
-                  <span>Original product film · 80 seconds</span>
+                  <span>Original product film · 67 seconds</span>
                   <a href="#demos">
                     Try a live conversation <ArrowUpRight size={15} />
                   </a>
