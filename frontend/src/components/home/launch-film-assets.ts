@@ -1,8 +1,9 @@
 /** Static filenames used by the homepage launch film. */
 export const LAUNCH_FILM_ASSET_FILES = {
-  video: "247ai-always-open.mp4",
-  captions: "247ai-always-open-en.vtt",
-  poster: "247ai-always-open-poster.jpg",
+  video: "247ai-every-call-answered.mp4",
+  video720p: "247ai-every-call-answered-720p.mp4",
+  captions: "247ai-every-call-answered-en.vtt",
+  poster: "247ai-every-call-answered-poster.jpg",
 } as const;
 
 export type LaunchFilmAssetName = keyof typeof LAUNCH_FILM_ASSET_FILES;
