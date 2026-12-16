@@ -8,8 +8,18 @@ from threading import Lock
 from urllib.parse import unquote
 
 from opentelemetry import metrics, trace
-from opentelemetry.sdk._logs import LoggerProvider, LoggingHandler
-from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+
+try:
+    from opentelemetry.sdk.logs import LoggerProvider
+    from opentelemetry.sdk.logs.export import BatchLogRecordProcessor
+except ImportError:  # OpenTelemetry SDK < 1.46
+    from opentelemetry.sdk._logs import LoggerProvider
+    from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+
+try:
+    from opentelemetry.sdk._logs import LoggingHandler
+except ImportError:  # OpenTelemetry SDK >= 1.46 moved the handler package
+    from opentelemetry.instrumentation.logging.handler import LoggingHandler
 from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
 from opentelemetry.sdk.resources import Resource
