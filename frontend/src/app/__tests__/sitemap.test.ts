@@ -41,6 +41,7 @@ describe("sitemap", () => {
       `${SITE_URL}/blog/google-vs-yelp-reviews-ai-recommendations`,
       `${SITE_URL}/blog/audit-your-citation-vendor-before-you-pay`,
       `${SITE_URL}/blog/ai-receptionist-for-plumbing-companies`,
+      `${SITE_URL}/blog/questions-to-ask-before-buying-an-ai-receptionist`,
       `${SITE_URL}/ai-tools`,
       `${SITE_URL}/ai-tools/savings-calculator`,
       ...TOOL_CATEGORIES.map(

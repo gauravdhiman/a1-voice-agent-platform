@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">9 questions, 3 buckets</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">Ask every vendor all nine. Specific, checkable answers beat a smooth demo.</text>
+
+  <rect x="60" y="140" width="8" height="128" fill="#38bdf8"/>
+  <text x="92" y="172" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">Call quality</text>
+  <text x="92" y="206" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">1. My hardest call, live, not a demo script</text>
+  <text x="92" y="234" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">2. What happens when it does not know</text>
+  <text x="92" y="262" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">3. Real calendar booking, no double bookings</text>
+
+  <rect x="60" y="300" width="8" height="128" fill="#fbbf24"/>
+  <text x="92" y="332" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">Day-to-day operations</text>
+  <text x="92" y="366" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">5. Setup: what I provide, who writes the rules</text>
+  <text x="92" y="394" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">6. My existing number, overflow or after-hours</text>
+  <text x="92" y="422" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">7. Summaries and emergency alerts, how fast</text>
+
+  <rect x="60" y="460" width="8" height="128" fill="#f87171"/>
+  <text x="92" y="492" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f1f5f9">Money, data, and exit</text>
+  <text x="92" y="526" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">4. True pricing on my busiest month, all in</text>
+  <text x="92" y="554" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">8. Recordings and customer data handling</text>
+  <text x="92" y="582" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="19" fill="#94a3b8">9. A real-call pilot, and an easy way to leave</text>
+</svg>
