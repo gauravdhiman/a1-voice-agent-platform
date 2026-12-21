@@ -1,0 +1,115 @@
+import { BlogCTA } from "@/components/blog/blog-cta";
+import { BlogTable } from "@/components/blog/blog-table";
+import { BlogFaq } from "@/components/blog/blog-faq";
+
+export const metadata = {
+  title: "AI Receptionist for Salons: Book While You Work",
+  description:
+    "Your hands are in someone's hair when the phone rings. How an AI receptionist for salons books, reschedules, and answers without interrupting clients.",
+  date: "2026-12-21",
+  slug: "ai-receptionist-for-salons",
+  image: "/blog/ai-receptionist-for-salons-photo.jpg",
+};
+
+You are halfway through a balayage, gloves on, foils in, timer running, and the phone rings. It rings again while you are deciding whether to abandon your client, strip the gloves, and sprint for the front desk. By the third ring you already know how this ends. Either the client in your chair feels like an interruption, or the caller goes to voicemail and books with the salon down the street that picked up.
+
+That little moment, repeated a dozen times a week, is the whole case for an AI receptionist in a salon. Not because salons need more technology for its own sake. Because salon work is hands-on in the most literal way possible, and the phone does not care. I build 24x7 AI, so I am biased, and you should read this with that in mind. But the problem above exists whether you buy anything from me or not, so let me walk through what an AI receptionist actually does for a salon, what it should never do, and how to tell if it fits your shop.
+
+<figure>
+  <img src="/blog/ai-receptionist-for-salons-photo.jpg" alt="A stylist in an apron working on a seated client's hair in a salon with lit mirrors behind them" />
+  <figcaption>Gloves on, color processing, client in the chair. This is exactly when the phone decides to ring. Photo by <a href="https://www.pexels.com/photo/3993310/">cottonbro studio</a> on Pexels (Pexels License).</figcaption>
+</figure>
+
+## Why salons miss more calls than they think
+
+Most salon owners I talk to underestimate this, because missed calls are invisible. Nobody sends you a report saying a new client tried you at 10:15 on Saturday, got voicemail, and booked elsewhere. You just see a slightly emptier book than you expected.
+
+Think about when salon calls actually come in. Saturday morning, when every chair is full and the front desk is checking people in. Lunch hour, when clients are on a break and finally remember to book. Evenings after you close, when someone looks in the mirror, decides the roots cannot wait, and wants the first opening this week. And all day, the reschedule calls: running late, stuck at work, need to move Thursday to Friday. Those calls matter too, because a reschedule you never hear about becomes a no-show, and a no-show is a chair earning nothing.
+
+Meanwhile, who is supposed to answer? In a lot of salons the honest answer is whoever is least busy, which often means nobody, or a stylist answering with a phone tucked under one ear while a client sits there listening to half a conversation about someone else's appointment. Your regulars forgive that. A first-time caller deciding between you and two other salons does not. They just call the next number.
+
+This is also why voicemail quietly fails salons. People booking a haircut are not in an emergency, so they rarely leave a message and wait. They are in a booking mood right now, phone in hand, and the salon that confirms a time in the next two minutes wins the appointment. A callback three hours later, however friendly, is competing with a confirmed booking somewhere else.
+
+## What an AI receptionist actually does on a salon call
+
+Strip away the hype and the job list is short and practical. A good AI receptionist answers on the first ring or two, in a natural voice, with your salon name. Then it handles the calls that make up most of your phone traffic.
+
+It books appointments into your real calendar, which means it knows your services, how long each one takes, which stylists do what, and what is actually open. A cut is not a color correction, and a booking system that treats them as the same 30 minutes will wreck your day. It reschedules and cancels, so the client running late reaches a voice that can move them instead of a voicemail box, and the freed slot can be offered to someone else. It answers the repeat questions: prices for common services, where you are, where to park, whether you take walk-ins, how late you are open on Thursday. And when a caller asks something outside the rules you set, it takes the details and passes them to you with a written summary instead of guessing.
+
+After each call you get that summary: who called, what they booked or asked, and anything you need to follow up on. That summary is easy to underrate until you have lived without it. Instead of returning a pile of voicemails between clients, you glance at a list where most items are already handled and only the odd ones need you.
+
+You can see the salon-specific version of this on our [salon appointment booking](/salon-appointment-booking) page, and the general flow on the [how it works](/how-it-works) page. The shape is the same either way: answer instantly, book or reschedule against the real book, answer the routine questions, escalate the rest, summarize everything.
+
+<figure>
+  <img src="/blog/ai-receptionist-for-salons-call-flow.svg" alt="Diagram of four salon call types an AI receptionist handles: booking a new appointment into the real calendar, rescheduling or cancelling, answering routine questions like prices and parking, and passing anything unusual to the owner with a summary" />
+  <figcaption>Four call types cover most of a salon's phone traffic. The fifth type, anything weird, goes to a human. Chart drawn for this post.</figcaption>
+</figure>
+
+## The booking details that make or break it in a salon
+
+Salon scheduling has more moving parts than most small businesses, and this is where a generic answering tool falls apart. Before you turn anything on, make sure it can handle your reality.
+
+Service lengths and combinations come first. A root touch-up, a full highlight, a keratin treatment, and a blowout all take different time, and clients combine them. The system needs your real menu with real durations, plus buffer time between clients if you use it. Stylist preferences come next. Regulars often want a specific person, and some services only certain stylists offer. The AI should book Maria with Maria, not just book a chair. Then there are your rules: how far ahead people can book, whether new clients need a consultation before color, your cancellation policy, and whether you take a deposit for long appointments. If you charge for late cancellations, the AI should state that policy plainly before confirming, so there is no argument at the desk later.
+
+Color services deserve a special mention. A caller asking for a dramatic change, going from dark to platinum, or fixing a box-dye situation at home is not a standard booking. Many salons want a consultation or at least a human conversation first, because the honest answer depends on the hair in front of you. A well set up system recognizes those requests and routes them to you instead of confidently booking a two-hour slot for a five-hour job. That judgment, knowing which calls not to book, is worth more than the booking itself.
+
+If you want the deeper mechanics of calendar booking, buffers, and double-booking protection, I covered them in [can an AI receptionist book appointments](/blog/can-ai-receptionist-book-appointments). For a salon, the short test is simple: can it book the right service, with the right stylist, for the right length of time, without you fixing it afterward?
+
+## Your options, honestly compared
+
+Salon owners usually have four ways to handle the phone, and each one has a real trade-off. Here is how I see them, including the options that are not mine.
+
+<BlogTable
+  headers={["Option", "What the caller gets", "What you get", "Where it breaks"]}
+  rows={[
+    ["Voicemail", "A beep, then silence", "Messages to return between clients", "Booking-mood callers rarely leave one, they call the next salon"],
+    ["Stylists answering between clients", "A rushed human, phone under one ear", "No extra cost, full control", "The client in the chair feels interrupted, and calls still ring out when everyone is busy"],
+    ["Front-desk hire", "A friendly human who knows your regulars", "Booking, check-ins, retail, and a real welcome", "Salary, scheduling, sick days, and still nobody at 9pm when booking moods strike"],
+    ["AI receptionist", "An instant answer that books, reschedules, and answers routine questions", "A handled call and a written summary, at any hour", "Needs good setup: your menu, durations, stylists, and rules have to be taught up front"],
+  ]}
+/>
+
+A great front-desk person is genuinely great, and if your salon is busy enough to justify one all day, keep them. The AI case is strongest where the desk is empty: solo stylists, small teams, evenings, Sundays, and the Saturday rush when your one receptionist is checking in three people at once. Plenty of salons run a hybrid, humans first during the day and AI catching overflow and after-hours. That is not a compromise, it is usually the sensible setup.
+
+## What to set up before you turn it on
+
+The setup conversation is where this succeeds or fails, and the good news is you already know all the answers. You just have to write them down once.
+
+Start with your service menu: names clients actually use, durations, and which prices the AI may quote. Many salons prefer starting-at prices for color, and the AI should say exactly that rather than inventing a firm number. Add your team: who does what, who is taking new clients, and each stylist's schedule. Add your policies: cancellation window, late arrivals, deposits, consultations for big color changes. Add the practical stuff callers ask constantly: parking, address, walk-in policy, gift cards, whether you do kids' cuts. Finally, decide your escalation rules: what gets passed to you immediately, what waits for a summary, and what the caller is told in the meantime. A complaint about yesterday's color, for example, should reach you fast and be handled by you personally, not smoothed over by software.
+
+How long does this take? The honest answer is that the writing-down part is the work, and it is measured in a focused session or two, not weeks. The rules already exist in your head and in how you train new staff. The AI just needs them on paper. If a vendor cannot explain this setup clearly, or waves it away, that is a red flag. I put together [9 questions to ask before buying an AI receptionist](/blog/questions-to-ask-before-buying-an-ai-receptionist) for exactly that conversation.
+
+## Where a human still wins
+
+I will be straight about the limits, because overselling this helps nobody. A nervous first-time client who wants advice about whether a cut will suit them deserves a human conversation. A caller upset about a service needs you, not a script. Regulars who call partly to chat with the front desk they have known for years are part of what makes a salon a salon, and you may not want software standing between you and them during open hours.
+
+There is also the question of how callers react to AI at all. Some people prefer a human, full stop, and that is their right. The hybrid setup respects it: your team answers first when they can, and the AI catches the calls that would otherwise ring out or land in voicemail. Compared with silence, almost every caller prefers an answer that books them in. Compared with your best receptionist on a quiet Tuesday, the human wins, and nobody sensible claims otherwise.
+
+The goal is not to remove the human welcome from your salon. It is to stop losing bookings to the moments when every human in the building has their hands in someone's hair.
+
+## What it costs, in salon terms
+
+AI receptionist pricing generally runs from a few tens of dollars a month to a few hundred, depending on call volume. Our [plans](/#pricing) start at $79 a month. Do your own math against your book: what is one color appointment worth, and how many calls a week currently ring out while everyone is busy? For most salons, recovering a small number of bookings a month, plus turning a few would-be no-shows into reschedules you can refill, covers the cost with room to spare. That is arithmetic, not a sales line, and it is worth running with your real numbers before you talk to any vendor, including us.
+
+One more cost question worth asking any vendor: how is usage counted, and what happens in your busiest month, like the run-up to the holidays? December in a salon is not the month for surprise overage bills. Get that answer in writing.
+
+## Frequently asked questions
+
+<BlogFaq
+  items={[
+    { q: "Can an AI receptionist book salon appointments with a specific stylist?", a: "Yes, if it is set up with your team, their services, and their schedules. It should book the right service, with the right stylist, for the right length of time, and respect buffers between clients. Test this with your trickiest combination before you commit." },
+    { q: "What happens when a client calls to reschedule or cancel?", a: "The AI can move or cancel the appointment against your real calendar and state your cancellation policy before confirming. That turns a would-be no-show into a freed slot you can offer to someone else, and you get a written summary of the change." },
+    { q: "Can it quote prices for color services?", a: "It should quote only what you approve, which for color is usually a starting-at price with a note that the final price depends on the hair. A system that invents firm prices for work it cannot see will create arguments at your front desk." },
+    { q: "What about consultations for big color changes?", a: "You set the rule. Many salons route dramatic changes and color corrections to a consultation or a human callback instead of booking them directly. A good system recognizes those requests and passes them to you with the details captured." },
+    { q: "Will my regulars mind talking to an AI?", a: "Some will prefer a human, which is why many salons run a hybrid: staff answer first during open hours, and the AI catches overflow, evenings, and closed days. Callers who would have reached voicemail almost always prefer an answer that books them in." },
+    { q: "Can it use my existing salon phone number?", a: "In most setups, yes. Your existing number forwards to the AI for overflow, after-hours, or all calls, so clients keep dialing the number on your door, your cards, and their contacts. Confirm the forwarding pattern and the fallback if the system is ever unavailable." },
+  ]}
+/>
+
+## The bottom line
+
+Your salon's phone rings hardest exactly when your hands are busiest, and every ring that goes unanswered is a booking quietly going to whoever picked up. An AI receptionist does not replace your welcome, your stylists, or your judgment. It answers instantly, books and reschedules against your real book, handles the routine questions, and hands you the unusual calls with a clear summary.
+
+Set it up with your real menu, your real durations, and your real policies, keep humans first where they matter most, and you can stay with the client in your chair without wondering who just gave up on calling you. That peace of mind, foils in and timer running, is the actual product.
+
+<BlogCTA />
