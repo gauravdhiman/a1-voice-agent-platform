@@ -113,7 +113,7 @@ async def test_auth_tool_loader_keeps_agent_and_organization_context():
         },
     }
     result_query = mock_client.table.return_value.select.return_value.eq.return_value
-    result_query.range.return_value.execute.return_value.data = [row]
+    result_query.order.return_value.range.return_value.execute.return_value.data = [row]
 
     with patch(
         "shared.voice_agents.tool_service.decrypt_data",
@@ -170,7 +170,7 @@ async def test_auth_tool_loader_distinguishes_missing_tokens_from_decryption_fai
         },
     }
     result_query = mock_client.table.return_value.select.return_value.eq.return_value
-    result_query.range.return_value.execute.return_value.data = [row]
+    result_query.order.return_value.range.return_value.execute.return_value.data = [row]
 
     with patch(
         "shared.voice_agents.tool_service.decrypt_data",
@@ -211,9 +211,8 @@ async def test_auth_tool_loader_paginates_past_database_page_limit():
         },
     }
     rows = [dict(row_template, id=str(uuid4())) for _ in range(3)]
-    range_query = (
-        mock_client.table.return_value.select.return_value.eq.return_value.range
-    )
+    query = mock_client.table.return_value.select.return_value.eq.return_value
+    range_query = query.order.return_value.range
     range_query.side_effect = [
         SimpleNamespace(execute=MagicMock(return_value=SimpleNamespace(data=rows[:2]))),
         SimpleNamespace(execute=MagicMock(return_value=SimpleNamespace(data=rows[2:]))),
@@ -232,6 +231,7 @@ async def test_auth_tool_loader_paginates_past_database_page_limit():
 
     assert error is None
     assert len(tools) == 3
+    assert [c.args for c in query.order.call_args_list] == [("id",), ("id",)]
     assert range_query.call_args_list[0].args == (0, 1)
     assert range_query.call_args_list[1].args == (2, 3)
     assert agent_model.call_count == 3

@@ -715,7 +715,7 @@ class TestOauthCallbackMcp:
 
     @pytest.mark.asyncio
     async def test_mcp_tool_exchanges_and_stores_tokens(self, monkeypatch):
-        """Callback for an MCP tool stores tokens in sensitive_config by (agent,tool)."""
+        """MCP callbacks store tokens per agent and tool."""
         monkeypatch.setenv("GOOGLE_OAUTH_TOOL_CLIENT_ID", "cid")
         monkeypatch.setenv("GOOGLE_OAUTH_TOOL_CLIENT_SECRET", "csec")
         monkeypatch.setenv(
@@ -760,7 +760,11 @@ class TestOauthCallbackMcp:
         assert create.tool_id == MCP_TOOL_ID
         assert create.sensitive_config["access_token"] == "at-123"
         assert create.sensitive_config["refresh_token"] == "rt-456"
-        assert "expires_at" in create.sensitive_config
+        assert (
+            0
+            < create.sensitive_config["issued_at"]
+            < create.sensitive_config["expires_at"]
+        )
         assert create.is_enabled is True
 
     @pytest.mark.asyncio
@@ -852,7 +856,7 @@ class TestOauthCallbackMcp:
     async def test_native_callback_uses_db_metadata_for_unknown_provider(
         self, monkeypatch
     ):
-        """Authorization-code exchange supports native providers outside the registry."""
+        """Exchange codes for native providers outside the registry."""
         monkeypatch.delenv("SALESFORCE_OAUTH_TOOL_CLIENT_ID", raising=False)
         monkeypatch.setenv("SALESFORCE_OAUTH_TOOL_CLIENT_SECRET", "salesforce-secret")
         monkeypatch.delenv("SALESFORCE_OAUTH_TOOL_REDIRECT_URI", raising=False)
@@ -989,9 +993,7 @@ class TestOauthCallbackMcp:
         assert create.sensitive_config["access_token"] == "mcp-at"
 
     @pytest.mark.asyncio
-    async def test_platform_oauth_callback_discovers_catalog_without_agent_token_storage(
-        self, monkeypatch
-    ):
+    async def test_platform_discovery_skips_agent_token_storage(self, monkeypatch):
         """Platform OAuth is discovery-only and never creates agent_tools."""
         monkeypatch.setenv("JWT_SECRET_KEY", "test-state-secret")
         state = create_mcp_oauth_state(

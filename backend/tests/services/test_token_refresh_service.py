@@ -1308,3 +1308,128 @@ class TestTokenRefreshService:
 
         result = await token_refresh_service._get_tools_requiring_auth()
         assert result == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("legacy", [False, True])
+async def test_dns_recovery(
+    token_refresh_service, sample_agent_tool, tool_service, legacy
+):
+    """DNS failure sends no grant and the next pass can save a rotated token."""
+    tool = sample_agent_tool
+    if legacy:
+        tool.oauth_refresh_status = "configuration_error"
+        tool.oauth_refresh_error_code = "token_endpoint_invalid"
+    tool_service.claim_refresh_lock.return_value = "claim"
+    tool_service.get_agent_tool_with_sensitive_config.return_value = (tool, None)
+    tool_service.set_oauth_refresh_status.return_value = True
+    tool_service.begin_oauth_refresh.return_value = True
+    tool_service.persist_refreshed_oauth_credentials.return_value = True
+    with patch(
+        "shared.voice_agents.tools.base.oauth_support._resolve_oauth_host",
+        side_effect=[[], ["93.184.216.34"], ["93.184.216.34"]],
+    ), patch.object(token_refresh_service, "_post_oauth_refresh_request") as post:
+        post.return_value = httpx.Response(
+            200,
+            json={
+                "access_token": "new",
+                "refresh_token": "rotated",
+                "expires_in": 3600,
+            },
+        )
+        assert not await token_refresh_service._check_and_refresh_token(tool)
+        post.assert_not_awaited()
+        if legacy:
+            tool_service.set_oauth_refresh_status.assert_not_awaited()
+            assert tool.oauth_refresh_status == "configuration_error"
+        else:
+            assert tool.oauth_refresh_status == "ready"
+            assert tool.oauth_refresh_error_code == "token_endpoint_dns_unavailable"
+        assert await token_refresh_service._check_and_refresh_token(tool)
+        post.assert_awaited_once()
+        assert tool.sensitive_config["refresh_token"] == "rotated"
+        assert "issued_at" in tool.sensitive_config
+
+
+@pytest.mark.parametrize("remaining,due", [(21, False), (19, True)])
+def test_hourly_window(token_refresh_service, sample_agent_tool, remaining, due):
+    """Start renewing hourly grants with twenty minutes left."""
+    expiry = datetime.now(timezone.utc).timestamp() + remaining * 60
+    sample_agent_tool.sensitive_config.update(
+        expires_at=expiry, issued_at=expiry - 3600
+    )
+    assert token_refresh_service._is_token_expiring(sample_agent_tool)[0] is due
+
+
+@pytest.mark.parametrize(
+    "lifetime,eligible",
+    [(30, 15), (60, 40), (180, 120), (1440, 960)],
+)
+def test_dynamic_renewal_boundary(
+    token_refresh_service, sample_agent_tool, lifetime, eligible
+):
+    """The first eligible second depends on this grant's actual lifetime."""
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    sample_agent_tool.sensitive_config.update(
+        issued_at=start.timestamp(),
+        expires_at=start.timestamp() + lifetime * 60,
+    )
+    with patch("src.services.token_refresh_service.datetime", wraps=datetime) as clock:
+        for offset, due in [(-1, False), (0, True), (600, True)]:
+            clock.now.return_value = start + timedelta(minutes=eligible, seconds=offset)
+            assert token_refresh_service._is_token_expiring(sample_agent_tool)[0] is due
+
+
+@pytest.mark.asyncio
+async def test_renewal_recalculates_after_rotation_and_missed_runs(
+    token_refresh_service, sample_agent_tool, tool_service
+):
+    """Simulate changing lifetimes, skipped ticks and a rate-limited attempt."""
+    tool = sample_agent_tool
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    tool.sensitive_config.update(
+        issued_at=start.timestamp(), expires_at=start.timestamp() + 3600
+    )
+    tool_service.claim_refresh_lock.return_value = "claim"
+    tool_service.get_agent_tool_with_sensitive_config.return_value = (tool, None)
+    tool_service.set_oauth_refresh_status.return_value = True
+    tool_service.begin_oauth_refresh.return_value = True
+    tool_service.persist_refreshed_oauth_credentials.return_value = True
+
+    with patch(
+        "src.services.token_refresh_service.datetime", wraps=datetime
+    ) as clock, patch.object(
+        token_refresh_service, "_post_oauth_refresh_request"
+    ) as post:
+        post.side_effect = [
+            httpx.Response(429),
+            httpx.Response(
+                200,
+                json={
+                    "access_token": "second",
+                    "refresh_token": "rotated",
+                    "expires_in": 10800,
+                },
+            ),
+            httpx.Response(200, json={"access_token": "third", "expires_in": 3600}),
+        ]
+        # Skip the 40 and 45 minute passes. Retry on the next tick after 429.
+        for minute, refreshed, requests in [
+            (35, False, 0),
+            (50, False, 1),
+            (55, True, 2),
+            (170, False, 2),
+            (175, True, 3),
+            (210, False, 3),
+        ]:
+            clock.now.return_value = start + timedelta(minutes=minute)
+            assert (
+                clock.now.return_value.timestamp() < tool.sensitive_config["expires_at"]
+            )
+            assert (
+                await token_refresh_service._check_and_refresh_token(tool) is refreshed
+            )
+            assert post.await_count == requests
+        assert post.await_args.args[1]["data"]["refresh_token"] == "rotated"
+        assert tool.sensitive_config["refresh_token"] == "rotated"
+        assert tool.sensitive_config["expires_at"] == start.timestamp() + 235 * 60
