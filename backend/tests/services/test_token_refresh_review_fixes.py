@@ -374,7 +374,7 @@ class TestReviewFix2ExcludeDisabledTools:
         }
         disabled_row = dict(enabled_row, id="t2", is_enabled=False)
         query = mock_client.table.return_value.select.return_value.eq.return_value
-        query.range.return_value.execute.return_value.data = [
+        query.order.return_value.range.return_value.execute.return_value.data = [
             enabled_row,
             disabled_row,
         ]

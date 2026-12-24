@@ -434,6 +434,9 @@ def _allow_local_urls() -> bool:
     }
 
 
+OAUTH_HOST_UNRESOLVED = "OAuth URL host could not be resolved"
+
+
 def _resolve_oauth_host(host: str) -> list[str]:
     """Resolve an OAuth endpoint hostname for SSRF-aware network checks."""
     infos = socket.getaddrinfo(host, None)
@@ -511,11 +514,11 @@ def validate_oauth_endpoint_url(
                 for value in _resolve_oauth_host(parsed.hostname)
             ]
         except socket.gaierror:
-            return False, "OAuth URL host could not be resolved"
+            return False, OAUTH_HOST_UNRESOLVED
         except (TypeError, ValueError, OSError):
             return False, "OAuth URL host returned an invalid address"
         if not addresses:
-            return False, "OAuth URL host could not be resolved"
+            return False, OAUTH_HOST_UNRESOLVED
 
     for resolved_address in addresses:
         if (

@@ -14,7 +14,10 @@ see the [credit catalog rollout](../docs/05_operations/stripe_management.md#four
 Catalog changes preserve purchased credit balances and historical transactions.
 
 OAuth connections refresh through a Postgres lease and credential-generation
-fence. Ambiguous provider outcomes stop automatic reuse and notify organization
+fence. Grants become eligible after two thirds of their lifetime or when
+the configured expiry window opens, whichever comes first. Failed DNS lookups
+retry on the next scheduled pass.
+Ambiguous provider outcomes stop automatic reuse and notify organization
 admins by email plus configured platform-admin channels. See
 [`docs/03_implementation/token_refresh_lock.md`](../docs/03_implementation/token_refresh_lock.md)
 for failure classification, alert routing, and recovery steps.

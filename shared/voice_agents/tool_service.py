@@ -2079,6 +2079,7 @@ class ToolService:
                         "voice_agents(name,organization_id)"
                     )
                     .eq("is_enabled", True)
+                    .order("id")
                     .range(page_start, page_start + page_size - 1)
                     .execute()
                 )

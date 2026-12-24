@@ -1031,7 +1031,9 @@ async def get_agent_tool_attention(
             "agent",
             "read",
             organization_id,
-            error_message="Insufficient permissions to view tools for this organization",
+            error_message=(
+                "Insufficient permissions to view tools for this organization"
+            ),
         )
 
     agent_query = voice_agent_service.supabase.table("voice_agents").select("id")
@@ -1776,7 +1778,7 @@ async def oauth_callback(
         agent_id = (
             None if is_platform_discovery else UUID(str(decoded_state["agent_id"]))
         )
-    except (KeyError, TypeError, ValueError) as exc:
+    except (KeyError, TypeError, ValueError):
         raise HTTPException(status_code=400, detail="Invalid OAuth state") from None
 
     auth_config = await _resolve_tool_auth_config(tool_name)
@@ -1954,6 +1956,7 @@ async def oauth_callback(
 
     sensitive_config: dict[str, Any] = {
         "access_token": access_token,
+        "issued_at": datetime.now(timezone.utc).timestamp(),
         "expires_at": _oauth_expires_at(token_data.get("expires_in")),
     }
     if oauth_flow == "mcp":

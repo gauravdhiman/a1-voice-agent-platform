@@ -337,9 +337,22 @@ alembic downgrade -1
 **File**: `backend/src/services/token_refresh_service.py`
 
 **Key Features**:
-- Background task using APScheduler
-- Checks all tools with OAuth authentication
-- Refreshes tokens expiring within configurable window (default: 15 minutes)
+- Production uses the shared maintenance worker. No per-token timers are needed.
+- Checks enabled connections every five minutes by default. New callbacks and
+  successful renewals store an encrypted local receipt time (`issued_at`).
+  Refresh starts on the first pass with one third of the lifetime remaining
+  or inside the configured window, whichever comes first. An hourly grant
+  becomes eligible after 40 minutes and a three-hour grant after 120 minutes.
+  Each rotation recalculates this from the new lifetime. The next run may
+  lag eligibility by one check interval or longer during outages. Grants
+  shorter than the check interval can expire between passes.
+  Legacy tokens without this timestamp use the configured 15-minute
+  default until renewed. Expired access tokens remain eligible for recovery.
+- Unresolved DNS leaves a grant ready for the next pass. Older
+  `configuration_error/token_endpoint_invalid` records are revalidated under
+  lease before reopening. Blocked addresses receive no grant. Ambiguous
+  delivery still stops automatic replay because the provider may have rotated
+  the refresh token. Earlier scheduling cannot recover revoked grants.
 - Provider-agnostic OAuth refresh flow
 - Updates database with new encrypted tokens
 - Sets `last_refreshed_at` timestamp

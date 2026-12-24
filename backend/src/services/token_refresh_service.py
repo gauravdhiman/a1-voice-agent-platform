@@ -40,6 +40,7 @@ from shared.voice_agents.tool_models import AgentTool, ToolSource
 from shared.voice_agents.tool_service import ToolService
 from shared.voice_agents.tools.base.oauth_provider_utils import get_oauth_manager
 from shared.voice_agents.tools.base.oauth_support import (
+    OAUTH_HOST_UNRESOLVED,
     OAuthRefreshMode,
     get_oauth_client_auth_method,
     get_oauth_refresh_metadata,
@@ -320,7 +321,9 @@ class TokenRefreshService:
         ):
             raise RuntimeError("OAuth refresh or attention pass failed")
 
-    async def _get_tools_requiring_auth(self, *, strict: bool = False) -> List[AgentTool]:
+    async def _get_tools_requiring_auth(
+        self, *, strict: bool = False
+    ) -> List[AgentTool]:
         """Get all agent tools that require OAuth authentication.
 
         Returns:
@@ -370,7 +373,10 @@ class TokenRefreshService:
                     return False
                 agent_tool.oauth_refresh_status = "ready"
                 agent_tool.oauth_refresh_error_code = None
-            elif current_status in terminal_statuses:
+            elif (
+                current_status in terminal_statuses
+                and not self._legacy_endpoint_failure(agent_tool)
+            ):
                 outcome = OAuthRefreshOutcome.AUTOMATIC_REFRESH_FAILED
                 return False
 
@@ -440,7 +446,10 @@ class TokenRefreshService:
                     outcome = OAuthRefreshOutcome.AUTOMATIC_REFRESH_FAILED
                     return False
 
-            if current.oauth_refresh_status in terminal_statuses:
+            if (
+                current.oauth_refresh_status in terminal_statuses
+                and not self._legacy_endpoint_failure(current)
+            ):
                 outcome = OAuthRefreshOutcome.AUTOMATIC_REFRESH_FAILED
                 return False
 
@@ -464,6 +473,28 @@ class TokenRefreshService:
                 self._copy_refresh_state(current, agent_tool)
                 outcome = OAuthRefreshOutcome.MANUAL_REAUTH_REQUIRED
                 return False
+
+            # Older workers classified DNS failures as invalid endpoints.
+            # Reopen only this pre-delivery failure under the current lease.
+            # The normal refresh path still validates every address before POST.
+            if self._legacy_endpoint_failure(current):
+                try:
+                    await self._validate_refresh_endpoint(request.token_url)
+                except OAuthRefreshError:
+                    outcome = OAuthRefreshOutcome.AUTOMATIC_REFRESH_FAILED
+                    return False
+                if not await self.tool_service.set_oauth_refresh_status(
+                    current.id,
+                    claim_id,
+                    current.oauth_credential_version,
+                    "ready",
+                    None,
+                    settings.token_refresh_lock_lease_seconds,
+                ):
+                    outcome = OAuthRefreshOutcome.AUTOMATIC_REFRESH_FAILED
+                    return False
+                current.oauth_refresh_status = "ready"
+                current.oauth_refresh_error_code = None
 
             refreshed = await self._perform_token_refresh(
                 current,
@@ -494,6 +525,14 @@ class TokenRefreshService:
             if claim_id:
                 await self.tool_service.release_refresh_lock(agent_tool.id, claim_id)
             self._refresh_outcomes[agent_tool.id] = outcome
+
+    @staticmethod
+    def _legacy_endpoint_failure(tool: AgentTool) -> bool:
+        """Identify pre-delivery failures that may have been DNS outages."""
+        return (
+            tool.oauth_refresh_status == "configuration_error"
+            and tool.oauth_refresh_error_code == "token_endpoint_invalid"
+        )
 
     @staticmethod
     def _copy_refresh_state(source: AgentTool, target: AgentTool) -> None:
@@ -583,6 +622,19 @@ class TokenRefreshService:
             return False, None
 
         minutes_until_expiry = (expires_datetime - now).total_seconds() / 60
+
+        issued_at = sensitive_config.get("issued_at")
+        if (
+            sensitive_config.get("refresh_token")
+            and isinstance(issued_at, (int, float))
+            and 0 < issued_at <= now.timestamp()
+        ):
+            # Recompute after each rotation, even when the provider changes
+            # the lifetime. The configured window is the minimum retry budget.
+            lead_seconds = (expires_at_value - issued_at) / 3
+            expiry_threshold = max(
+                expiry_threshold, now + timedelta(seconds=lead_seconds)
+            )
 
         if expires_datetime > expiry_threshold:
             logger.debug(
@@ -1259,9 +1311,10 @@ class TokenRefreshService:
                     tool_name,
                     DEFAULT_ACCESS_TOKEN_LIFETIME_SECONDS,
                 )
+            sensitive_config["issued_at"] = datetime.now(timezone.utc).timestamp()
             sensitive_config["expires_at"] = (
-                datetime.now(timezone.utc) + timedelta(seconds=expires_in_seconds)
-            ).timestamp()
+                sensitive_config["issued_at"] + expires_in_seconds
+            )
             new_refresh_token = new_tokens.get("refresh_token")
             if isinstance(new_refresh_token, str) and new_refresh_token.strip():
                 sensitive_config["refresh_token"] = new_refresh_token
@@ -1352,6 +1405,32 @@ class TokenRefreshService:
         agent_tool.oauth_refresh_status = status
         agent_tool.oauth_refresh_error_code = error_code
 
+    @staticmethod
+    async def _validate_refresh_endpoint(token_url: str) -> None:
+        """Check public DNS before delivery and classify resolution failures."""
+        # DNS lookup is synchronous in the shared validator. Move it off the
+        # event loop and bound it so it cannot hold a refresh lease indefinitely.
+        try:
+            async with asyncio.timeout(TOKEN_REFRESH_DNS_TIMEOUT_SECONDS):
+                valid, reason = await asyncio.to_thread(
+                    validate_oauth_endpoint_url, token_url, resolve_dns=True
+                )
+        except TimeoutError:
+            raise OAuthRefreshError(
+                "ready",
+                "token_endpoint_dns_timeout",
+                request_definitely_not_processed=True,
+            ) from None
+        if not valid and reason == OAUTH_HOST_UNRESOLVED:
+            raise OAuthRefreshError(
+                "ready",
+                "token_endpoint_dns_unavailable",
+                request_definitely_not_processed=True,
+            )
+        if not valid:
+            logger.error("Refusing OAuth refresh to invalid endpoint")
+            raise OAuthRefreshError("configuration_error", "token_endpoint_invalid")
+
     async def _refresh_oauth_token(
         self,
         token_url: str,
@@ -1387,22 +1466,7 @@ class TokenRefreshService:
         if headers:
             request_kwargs["headers"] = headers
 
-        # DNS lookup is synchronous in the shared validator. Move it off the
-        # event loop and bound it so it cannot hold a refresh lease indefinitely.
-        try:
-            async with asyncio.timeout(TOKEN_REFRESH_DNS_TIMEOUT_SECONDS):
-                valid, _reason = await asyncio.to_thread(
-                    validate_oauth_endpoint_url, token_url, resolve_dns=True
-                )
-        except TimeoutError:
-            raise OAuthRefreshError(
-                "ready",
-                "token_endpoint_dns_timeout",
-                request_definitely_not_processed=True,
-            ) from None
-        if not valid:
-            logger.error("Refusing OAuth refresh to invalid endpoint")
-            raise OAuthRefreshError("configuration_error", "token_endpoint_invalid")
+        await self._validate_refresh_endpoint(token_url)
 
         # HTTPX's timeouts cap network inactivity for each phase, not the total
         # wall-clock duration. Add a hard request deadline shorter than the
