@@ -22,6 +22,10 @@ admins by email plus configured platform-admin channels. See
 [`docs/03_implementation/token_refresh_lock.md`](../docs/03_implementation/token_refresh_lock.md)
 for failure classification, alert routing, and recovery steps.
 
+The recovery job requires an atomic transition from an unused reservation to
+an active owner. See the [maintenance runbook](../docs/05_operations/deployment/maintenance-service.md#coordination-and-recovery)
+for retry boundaries and interrupted-run handling.
+
 The separate `src/maintenance` service runs the notification recovery, OAuth
 refresh, free-plan renewal, plan migration, and phone-rental jobs when triggered
 by an external scheduler. Production defaults to external maintenance;

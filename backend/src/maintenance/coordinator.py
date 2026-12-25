@@ -2,6 +2,7 @@
 
 import asyncio
 import math
+from datetime import datetime, timedelta, timezone
 from typing import Awaitable, Callable
 from uuid import uuid4
 
@@ -29,12 +30,21 @@ class PostgresRunCoordinator:
         interval = await self._interval_for(job) if self._interval_for else 0
         if not math.isfinite(interval) or interval < 0:
             raise ValueError("Maintenance interval must be finite and nonnegative")
+        # A lost claim response cannot strand an unused recovery reservation.
+        # The worker must win a separate atomic transition before any side effect.
+        reservation = f"reserved:{uuid4()}" if job == "recovery" else token
         response = await asyncio.to_thread(
             lambda: self._client.rpc(
                 "claim_maintenance_run",
-                {"p_job": job, "p_claim": token, "p_interval_seconds": interval},
+                {"p_job": job, "p_claim": reservation, "p_interval_seconds": interval},
             ).execute()
         )
+        if job == "recovery" and response.data in ("claimed", "running"):
+            return await asyncio.to_thread(
+                self._activate_recovery,
+                token,
+                reservation if response.data == "claimed" else None,
+            )
         if response.data == "claimed":
             return token
         if response.data == "running":
@@ -45,26 +55,76 @@ class PostgresRunCoordinator:
             raise MaintenanceNotDue()
         raise RuntimeError("Unexpected maintenance claim response")
 
+    def _activate_recovery(self, token: str, reservation: str | None) -> str | None:
+        """Fence delayed workers before starting provider operations.
+
+        Only unused reservations can be taken over. An active UUID or legacy
+        claim is never eligible, regardless of age. A lost update response is
+        recoverable only by reading back our own unique active token.
+        """
+        now = datetime.now(timezone.utc)
+        query = (
+            self._client.table("maintenance_runs")
+            .update({"claim": token, "started_at": now.isoformat()})
+            .eq("job", "recovery")
+            .eq("state", "running")
+        )
+        if reservation:
+            query = query.eq("claim", reservation)
+        else:
+            cutoff = now - timedelta(minutes=15)
+            query = query.like("claim", "reserved:%").lt(
+                "started_at", cutoff.isoformat()
+            )
+        try:
+            rows = query.execute().data
+        except Exception:
+            rows = (
+                self._client.table("maintenance_runs")
+                .select("claim")
+                .eq("job", "recovery")
+                .eq("state", "running")
+                .execute()
+                .data
+            )
+        if rows == []:
+            return None
+        if (
+            not isinstance(rows, list)
+            or len(rows) != 1
+            or not isinstance(rows[0], dict)
+            or rows[0].get("claim") != token
+        ):
+            raise RuntimeError("Recovery ownership was not confirmed")
+        return token
+
+    async def _finish(self, function: str, payload: dict) -> None:
+        """Retry only the exact fenced database write, never the job itself."""
+        attempts = 3 if payload["p_job"] == "recovery" else 1
+        for attempt in range(attempts):
+            try:
+                response = await asyncio.to_thread(
+                    lambda: self._client.rpc(function, payload).execute()
+                )
+            except Exception:
+                if attempt + 1 == attempts:
+                    raise
+                await asyncio.sleep(2**attempt)
+                continue
+            if response.data is not True:
+                raise RuntimeError("Maintenance ownership was not confirmed")
+            return
+
     async def complete(self, job: str, token: str, succeeded: bool) -> None:
         """Finish an owned run, retaining failed runs for reconciliation."""
-        response = await asyncio.to_thread(
-            lambda: self._client.rpc(
-                "complete_maintenance_run",
-                {"p_job": job, "p_claim": token, "p_succeeded": succeeded},
-            ).execute()
+        await self._finish(
+            "complete_maintenance_run",
+            {"p_job": job, "p_claim": token, "p_succeeded": succeeded},
         )
-        if response.data is not True:
-            raise RuntimeError("Maintenance ownership was not confirmed")
 
     async def retry(self, job: str, token: str) -> None:
         """Release an explicitly retry-safe failure without recording success."""
-        response = await asyncio.to_thread(
-            lambda: self._client.rpc(
-                "retry_maintenance_run", {"p_job": job, "p_claim": token}
-            ).execute()
-        )
-        if response.data is not True:
-            raise RuntimeError("Maintenance ownership was not confirmed")
+        await self._finish("retry_maintenance_run", {"p_job": job, "p_claim": token})
 
     async def status(self, jobs: tuple[str, ...]) -> list[dict]:
         """Read non-sensitive job state and timestamps for monitoring."""
