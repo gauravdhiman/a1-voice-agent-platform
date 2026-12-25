@@ -77,6 +77,15 @@ interruptions retain the claim. A retained claim does not expire automatically:
 an external provider might have accepted a request even if the worker did not
 record the response.
 
+Recovery reserves its slot before starting work. A conditional database update
+must replace the reservation with an active owner before any queue is processed.
+If a worker loses the reservation response, another tick can activate the unused
+reservation after 15 minutes. Competing workers cannot both activate it.
+A lost activation response requires an exact owner read-back. Completion and
+retry writes get up to three attempts with the same owner, without rerunning
+the queues. An active, failed or legacy claim still requires the reconciliation
+procedure below. Never infer that a provider request failed from elapsed time.
+
 Notification providers have at-least-once delivery semantics: if a provider
 accepts a message and the database acknowledgement is lost, a later retry can
 duplicate delivery. OAuth has additional per-connection leases and credential

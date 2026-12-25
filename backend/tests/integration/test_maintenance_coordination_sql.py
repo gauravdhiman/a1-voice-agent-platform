@@ -219,3 +219,47 @@ async def test_concurrent_http_requests_only_run_the_operation_once(database):
         assert (await first).status_code == 200
         assert second.status_code == 409
     assert len(calls) == 1
+
+
+def test_delayed_activation_races_one_recovery_takeover(database):
+    """Only one worker may activate, even when the original response arrives late."""
+    url, job = database
+    reservation = f"reserved:{uuid4()}"
+    assert _claim(url, job, reservation) == "claimed"
+
+    def activate(owner, original=False):
+        with psycopg2.connect(url, connect_timeout=5) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute("SET LOCAL ROLE service_role")
+                condition = (
+                    "claim = %s"
+                    if original
+                    else "claim LIKE %s AND started_at < now() - interval '15 minutes'"
+                )
+                cursor.execute(
+                    "UPDATE maintenance_runs SET claim=%s, started_at=now() "
+                    "WHERE job=%s AND state='running' AND " + condition,
+                    (owner, job, reservation if original else "reserved:%"),
+                )
+                return cursor.rowcount
+
+    def advance_clock():
+        with psycopg2.connect(url, connect_timeout=5) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    "UPDATE maintenance_runs SET started_at=now()-interval '1 day' "
+                    "WHERE job=%s",
+                    (job,),
+                )
+
+    assert activate("early") == 0
+    advance_clock()
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = [
+            pool.submit(activate, str(uuid4()), original)
+            for original in (True, False, False)
+        ]
+        assert sum(result.result() for result in results) == 1
+    advance_clock()
+    assert activate("late") == 0
+    assert activate("original", True) == 0

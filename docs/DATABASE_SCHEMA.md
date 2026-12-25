@@ -815,6 +815,10 @@ RLS is enabled; table access and the atomic claim, complete, retry, guard-releas
 and reconcile functions are restricted to the service role. Completion requires
 the matching owner token. Success marks the record idle; failure retains it for
 reconciliation. The retry function releases ownership only for known-safe retries.
+For recovery only, a running claim prefixed with `reserved:` has not started
+queue work. A service-role conditional update can activate that reservation
+after 15 minutes if its original worker never did. Active claims use an
+unprefixed UUID and remain protected against automatic takeover.
 Per-organization phone guards use the `phone-org:<uuid>` job key and share the
 same fenced functions. Guard release preserves scheduled-run timestamps.
 Reconciliation requires the exact claim and must occur only after the prior
