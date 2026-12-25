@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <rect x="0" y="0" width="1200" height="630" fill="#0f172a"/>
+  <text x="60" y="64" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="700" fill="#f1f5f9">Same caller, two paths</text>
+  <text x="60" y="102" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" fill="#94a3b8">What happens after the phone rings decides who gets the job.</text>
+
+  <text x="60" y="162" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#f87171">Voicemail</text>
+  <rect x="60" y="182" width="8" height="80" fill="#f87171"/>
+  <text x="92" y="212" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#f1f5f9">Beep, then silence</text>
+  <text x="92" y="242" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Caller records a message, or hangs up and calls the next business</text>
+  <rect x="60" y="278" width="8" height="80" fill="#f87171"/>
+  <text x="92" y="308" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#f1f5f9">Callback hours later</text>
+  <text x="92" y="338" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">You compete with whoever already answered and booked them</text>
+
+  <text x="60" y="422" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#34d399">AI phone agent</text>
+  <rect x="60" y="442" width="8" height="80" fill="#34d399"/>
+  <text x="92" y="472" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#f1f5f9">Answered on the call</text>
+  <text x="92" y="502" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Questions answered, appointment booked, confirmation sent</text>
+  <rect x="60" y="538" width="8" height="68" fill="#34d399"/>
+  <text x="92" y="568" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#f1f5f9">Summary, not a callback pile</text>
+  <text x="92" y="596" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" fill="#94a3b8">Only the unusual calls are flagged for you</text>
+</svg>
